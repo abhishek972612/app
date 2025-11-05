@@ -275,82 +275,90 @@ function Home() {
             </div>
           </div>
 
-        {/* Contact Form Modal */}
-        {showContactForm && (
-          <div className="contact-form-overlay" data-testid="contact-form-overlay">
-            <div className="contact-form-container">
-              <button 
-                className="close-btn" 
-                onClick={() => setShowContactForm(false)}
-                data-testid="close-form-btn"
-              >
-                ✕
-              </button>
-              <h2 className="form-title">Let's Build Something Great</h2>
-              <form onSubmit={handleSubmit} data-testid="contact-form">
-                <div className="form-group">
-                  <Input
-                    type="text"
-                    name="name"
-                    placeholder="Your Name"
-                    value={formData.name}
-                    onChange={handleInputChange}
-                    required
-                    data-testid="name-input"
-                  />
-                </div>
-                <div className="form-group">
-                  <Input
-                    type="email"
-                    name="email"
-                    placeholder="Your Email"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    required
-                    data-testid="email-input"
-                  />
-                </div>
-                <div className="form-group">
-                  <Input
-                    type="text"
-                    name="company"
-                    placeholder="Company Name"
-                    value={formData.company}
-                    onChange={handleInputChange}
-                    required
-                    data-testid="company-input"
-                  />
-                </div>
-                <div className="form-group">
-                  <Textarea
-                    name="message"
-                    placeholder="Tell us about your project..."
-                    value={formData.message}
-                    onChange={handleInputChange}
-                    required
-                    rows={4}
-                    data-testid="message-input"
-                  />
-                </div>
-                <Button 
-                  type="submit" 
-                  className="submit-btn" 
-                  disabled={isSubmitting}
-                  data-testid="submit-btn"
-                >
-                  {isSubmitting ? "Sending..." : "Send Message"}
-                </Button>
-              </form>
-            </div>
-          </div>
-        )}
+          {/* Floating particles */}
+          <div className="particles"></div>
+        </div>
       </div>
 
-      {/* Floating particles */}
-      <div className="particles"></div>
-      
+      {/* All Sections */}
+      <AboutSection />
+      <ServicesSection />
+      <PortfolioSection />
+      <TeamSection />
+      <Footer />
+
+      {/* Contact Form Modal */}
+      {showContactForm && (
+        <div className="contact-form-overlay" data-testid="contact-form-overlay">
+          <div className="contact-form-container">
+            <button 
+              className="close-btn" 
+              onClick={() => setShowContactForm(false)}
+              data-testid="close-form-btn"
+            >
+              ✕
+            </button>
+            <h2 className="form-title">Let's Build Something Great</h2>
+            <form onSubmit={handleSubmit} data-testid="contact-form">
+              <div className="form-group">
+                <Input
+                  type="text"
+                  name="name"
+                  placeholder="Your Name"
+                  value={formData.name}
+                  onChange={handleInputChange}
+                  required
+                  data-testid="name-input"
+                />
+              </div>
+              <div className="form-group">
+                <Input
+                  type="email"
+                  name="email"
+                  placeholder="Your Email"
+                  value={formData.email}
+                  onChange={handleInputChange}
+                  required
+                  data-testid="email-input"
+                />
+              </div>
+              <div className="form-group">
+                <Input
+                  type="text"
+                  name="company"
+                  placeholder="Company/Institution Name"
+                  value={formData.company}
+                  onChange={handleInputChange}
+                  required
+                  data-testid="company-input"
+                />
+              </div>
+              <div className="form-group">
+                <Textarea
+                  name="message"
+                  placeholder="Tell us about your project..."
+                  value={formData.message}
+                  onChange={handleInputChange}
+                  required
+                  rows={4}
+                  data-testid="message-input"
+                />
+              </div>
+              <Button 
+                type="submit" 
+                className="submit-btn" 
+                disabled={isSubmitting}
+                data-testid="submit-btn"
+              >
+                {isSubmitting ? "Sending..." : "Send Message"}
+              </Button>
+            </form>
+          </div>
+        </div>
+      )}
+
       <Toaster position="top-right" />
-    </div>
+    </>
   );
 }
 
