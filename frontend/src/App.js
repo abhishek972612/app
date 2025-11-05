@@ -1,6 +1,6 @@
 import { Suspense, useState, useRef, useEffect } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { OrbitControls, Float, Text3D, Center, useTexture } from "@react-three/drei";
+import { OrbitControls, Float, Text3D, Center } from "@react-three/drei";
 import "@/App.css";
 import axios from "axios";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
 import * as THREE from "three";
+import { Navigation } from "@/components/Navigation";
+import { AboutSection } from "@/components/AboutSection";
+import { ServicesSection } from "@/components/ServicesSection";
+import { PortfolioSection } from "@/components/PortfolioSection";
+import { TeamSection } from "@/components/TeamSection";
+import { Footer } from "@/components/Footer";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
