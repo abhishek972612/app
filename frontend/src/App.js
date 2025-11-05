@@ -227,49 +227,53 @@ function Home() {
   };
 
   return (
-    <div className="hero-container">
-      {/* 3D Canvas Background */}
-      <div className="canvas-wrapper">
-        <Canvas
-          camera={{ position: [0, 1, 6], fov: 50 }}
-          gl={{ antialias: true, alpha: true }}
-        >
-          <Suspense fallback={null}>
-            <Scene mousePosition={mousePosition} />
-          </Suspense>
-        </Canvas>
-      </div>
+    <>
+      <Navigation onContactClick={openContactForm} />
+      
+      <div id="home" className="hero-container">
+        {/* 3D Canvas Background */}
+        <div className="canvas-wrapper">
+          <Canvas
+            camera={{ position: [0, 1, 6], fov: 50 }}
+            gl={{ antialias: true, alpha: true }}
+          >
+            <Suspense fallback={null}>
+              <Scene mousePosition={mousePosition} />
+            </Suspense>
+          </Canvas>
+        </div>
 
-      {/* Content Overlay */}
-      <div className="content-overlay">
-        <div className="hero-content">
-          <div className="text-section">
-            <h1 className="main-heading" data-testid="main-heading">
-              Engineering Scalable
-              <br />
-              <span className="gradient-text">Digital Products</span>
-            </h1>
-            <p className="subheading" data-testid="subheading">
-              Web, Mobile & Cloud — Built for Growth.
-            </p>
-            <div className="cta-buttons">
-              <Button 
-                className="primary-cta" 
-                data-testid="consultation-btn"
-                onClick={() => setShowContactForm(!showContactForm)}
-              >
-                Get a Free Consultation
-              </Button>
-              <Button 
-                variant="outline" 
-                className="secondary-cta"
-                data-testid="case-studies-btn"
-              >
-                View Case Studies
-              </Button>
+        {/* Content Overlay */}
+        <div className="content-overlay">
+          <div className="hero-content">
+            <div className="text-section">
+              <h1 className="main-heading" data-testid="main-heading">
+                Engineering Scalable
+                <br />
+                <span className="gradient-text">Digital Products</span>
+              </h1>
+              <p className="subheading" data-testid="subheading">
+                Empowering Education, Startups & SMBs with Innovative Technology
+              </p>
+              <div className="cta-buttons">
+                <Button 
+                  className="primary-cta" 
+                  data-testid="consultation-btn"
+                  onClick={openContactForm}
+                >
+                  Get a Free Consultation
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="secondary-cta"
+                  data-testid="case-studies-btn"
+                  onClick={() => document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' })}
+                >
+                  View Portfolio
+                </Button>
+              </div>
             </div>
           </div>
-        </div>
 
         {/* Contact Form Modal */}
         {showContactForm && (
