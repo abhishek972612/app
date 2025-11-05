@@ -190,6 +190,10 @@ function Home() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const openContactForm = () => {
+    setShowContactForm(true);
+  };
+
   useEffect(() => {
     const handleMouseMove = (e) => {
       setMousePosition({
