@@ -284,7 +284,7 @@ function Home() {
       <AboutSection />
       <ServicesSection />
       <PortfolioSection />
-      <TeamSection />
+      <TrustedCustomers />
       <Footer />
 
       {/* Contact Form Modal */}
