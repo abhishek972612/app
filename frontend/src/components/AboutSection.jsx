@@ -53,15 +53,15 @@ export const AboutSection = () => {
             </p>
 
             <div className="about-stats">
-              <div className="stat-card" data-testid="stat-projects">
+              <div className={`stat-card ${isVisible ? 'animate-scale-in' : ''}`} style={{ animationDelay: '0.2s' }} data-testid="stat-projects">
                 <h3>100+</h3>
                 <p>Projects Delivered</p>
               </div>
-              <div className="stat-card" data-testid="stat-clients">
+              <div className={`stat-card ${isVisible ? 'animate-scale-in' : ''}`} style={{ animationDelay: '0.4s' }} data-testid="stat-clients">
                 <h3>50+</h3>
                 <p>Happy Clients</p>
               </div>
-              <div className="stat-card" data-testid="stat-experience">
+              <div className={`stat-card ${isVisible ? 'animate-scale-in' : ''}`} style={{ animationDelay: '0.6s' }} data-testid="stat-experience">
                 <h3>5+</h3>
                 <p>Years Experience</p>
               </div>
