@@ -1,8 +1,38 @@
 import { CheckCircle } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
 
 export const AboutSection = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
+
   return (
-    <section id="about" className="about-section" data-testid="about-section">
+    <section 
+      ref={sectionRef}
+      id="about" 
+      className={`about-section ${isVisible ? 'animate-visible' : ''}`} 
+      data-testid="about-section"
+    >
       <div className="section-container">
         <div className="section-header">
           <h2 className="section-title" data-testid="about-title">
