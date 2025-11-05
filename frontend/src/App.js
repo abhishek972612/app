@@ -13,7 +13,7 @@ import { Navigation } from "@/components/Navigation";
 import { AboutSection } from "@/components/AboutSection";
 import { ServicesSection } from "@/components/ServicesSection";
 import { PortfolioSection } from "@/components/PortfolioSection";
-import { TeamSection } from "@/components/TeamSection";
+import { TrustedCustomers } from "@/components/TrustedCustomers";
 import { Footer } from "@/components/Footer";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
