@@ -35,7 +35,7 @@ export const Navigation = ({ onContactClick }) => {
           <a onClick={() => scrollToSection('about')} data-testid="nav-about">About</a>
           <a onClick={() => scrollToSection('services')} data-testid="nav-services">Services</a>
           <a onClick={() => scrollToSection('portfolio')} data-testid="nav-portfolio">Portfolio</a>
-          <a onClick={() => scrollToSection('team')} data-testid="nav-team">Team</a>
+          <a onClick={() => scrollToSection('customers')} data-testid="nav-customers">Customers</a>
           <Button 
             className="nav-cta" 
             onClick={onContactClick}
